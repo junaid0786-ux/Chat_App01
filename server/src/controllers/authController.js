@@ -21,6 +21,7 @@ export const register = async (req, res, next) => {
       email,
       number,
       password: hashedPassword,
+      userType: "regular",
     });
 
     genToken(newUser, res);
@@ -69,6 +70,15 @@ export const login = async (req, res, next) => {
         email: user.email,
       },
     });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const GoogleUserLogin = async (req, res, next) => {
+  try {
+    const { name, email, id, imageUrl } = req.body;
+    
   } catch (error) {
     next(error);
   }

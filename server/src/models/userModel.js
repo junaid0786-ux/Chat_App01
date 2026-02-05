@@ -19,8 +19,18 @@ const userSchema = new mongoose.Schema(
       type: String,
       required: true,
     },
+    googleId: {
+      type: String,
+      unique: true,
+    },
+    userType: {
+      type: String,
+      enum: ["google", "regular", "hybrid"],
+      required: true,
+    },
   },
-  { timestamps: true }
+
+  { timestamps: true },
 );
 
 const User = mongoose.model("User", userSchema);

@@ -4,7 +4,7 @@ export const genToken = (user, res) => {
   try {
     const payload = {
       _id: user._id,
-      role: user.role || "user",
+      userType: user.userType || "regular",
     };
 
     const token = jwt.sign(payload, process.env.JWT_SECRET, {

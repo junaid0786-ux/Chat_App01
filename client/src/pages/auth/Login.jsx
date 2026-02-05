@@ -4,6 +4,7 @@ import { Link, useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
 import api from "../../config/Api";
 import { useAuth } from "../../context/AuthContext";
+import { FcGoogle } from "react-icons/fc";
 
 const Login = () => {
   const [showPassword, setShowPassword] = useState(false);
@@ -128,8 +129,9 @@ const Login = () => {
             <div>
               <button
                 onClick={() => toast.error("Google Login not implemented yet")}
-                className="btn btn-outline btn-secondary w-full mt-2 h-11 flex items-center justify-center gap-2"
+                className="btn btn-outline btn-secondary w-full mt-2 h-11 flex items-center justify-center gap-4"
               >
+              <FcGoogle className="w-6 h-6" />
                 Continue with Google
               </button>
             </div>
